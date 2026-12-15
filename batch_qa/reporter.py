@@ -4,6 +4,23 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+RULE_DESCRIPTIONS: dict[str, str] = {
+    "BLK-01": "Technical/forbidden label leftover (e.g., `auto_*`) — return to annotator to relabel.",
+    "BLK-02": "Duplicate active annotations on the same task (`Anns > 1`) — cancel extra copy in LS.",
+    "BLK-03": "Label outside allowed taxonomy (`allowed_labels`) — fix class name before export.",
+    "BLK-04": "Critical invalid geometry (`w<=0`, `h<=0`, `NaN`, or off-canvas) — fix or remove box.",
+    "BLK-05": "Incomplete project (`annotated < total_tasks`) — finish tasks or run with `--allow-partial`.",
+    "BLK-06": "New annotation on an already-paid task — blocked by ledger to prevent double payout.",
+    "WRN-01": "SAM 3 keyframe anomaly above limit — payout held until review (`--approve-anomalies`).",
+    "WRN-03": "Suspiciously fast video annotation (`lead_time` below floor) — prioritize in spot-check QC.",
+    "WRN-04": "Empty annotation result — verify true negative vs. skipped task in QC.",
+    "WRN-05": "Track/box hygiene (single-frame track or micro-box) — inspect for stray clicks in QC.",
+    "WRN-06": "High rework/cancellation rate — disables automatic QC bonus recommendation.",
+    "WRN-07": "Filename violates naming regex — verify `scene_group` / intake naming compliance.",
+    "WRN-08": "Mild box drift past frame edge (0.5–10%) — non-blocking; clamp coordinates on export.",
+    "WRN-09": "Excluded/service account has active annotation — omitted from student payout sheet.",
+}
+
 
 def _fmt_user(uid: int | None, users_map: dict[int, dict], anonymize: bool) -> str:
     if uid is None or uid < 0:
@@ -115,9 +132,13 @@ def write_reports(
 
     lines += ["", "## 2. Rule Findings Summary", ""]
     if code_counts:
-        lines += ["| Severity | Rule Code | Count |", "| :---: | :---: | :---: |"]
+        lines += [
+            "| Severity | Rule Code | Count | Description & Action |",
+            "| :---: | :---: | :---: | :--- |",
+        ]
         for (sev, code), cnt in sorted(code_counts.items()):
-            lines.append(f"| {sev} | `{code}` | {cnt} |")
+            desc = RULE_DESCRIPTIONS.get(code, "See `issues_detail.csv` for details.")
+            lines.append(f"| {sev} | `{code}` | {cnt} | {desc} |")
     else:
         lines.append("All QA checks passed with 0 issues.")
 
