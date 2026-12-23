@@ -4,3 +4,16 @@ __pycache__/
 ledger.db
 reports/
 .env
+
+# Python & Virtualenv
+*.py[cod]
+.pytest_cache/
+
+# Secrets & Local Env
+.env.*
+
+# Local QA Reports, Databases & Snapshots
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
