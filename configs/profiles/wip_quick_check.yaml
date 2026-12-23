@@ -1,0 +1,5 @@
+# Проміжний аудит під час активної розмітки (без блокування BLK-05 за <100% готовності)
+qa:
+  require_100pct_completion: false
+  spot_check_sample_rate: 0.10
+  spot_check_min_per_user: 1

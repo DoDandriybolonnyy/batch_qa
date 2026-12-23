@@ -1,0 +1,10 @@
+# Розмітка статичних зображень (bbox / OBB, оплата за task)
+tariffs:
+  img_billing_unit: "task"
+qa:
+  min_video_lead_time_sec: 0.0
+  geom_warn_tolerance: 0.5
+  geom_blocker_tolerance: 10.0
+  min_box_dim_pct: 0.15
+  spot_check_sample_rate: 0.15
+  require_100pct_completion: true

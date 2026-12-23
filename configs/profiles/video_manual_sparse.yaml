@@ -1,0 +1,9 @@
+# Ручна відеорозмітка без SAM 3 (рідші ключові кадри, довший час на кліп)
+qa:
+  sam_dense_max_stride: 1
+  max_kf_per_clip_hold: 600
+  kf_median_multiplier_hold: 4.0
+  min_median_for_multiplier: 30
+  min_video_lead_time_sec: 20.0
+  min_track_frames: 2
+  require_100pct_completion: true

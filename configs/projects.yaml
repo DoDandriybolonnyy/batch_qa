@@ -1,0 +1,32 @@
+# Реєстр проєктів Label Studio для швидкого запуску:
+#   uv run python -m batch_qa --preset <name>
+#
+# Доступні поля пресету:
+#   description, project_ids, profile, allow_partial, approve_anomalies,
+#   date_from, date_to, data_dir, env_file, notes, overrides (tariffs/qa)
+
+presets:
+  p101_snow:
+    description: "P#101 (ML-79_snow_24_11) — відеорозмітка SAM 3"
+    project_ids: [101]
+    profile: video_sam3_dense
+    approve_anomalies: []
+    overrides:
+      qa:
+        allowed_labels: []
+
+  p90_video:
+    description: "P#90 — відеорозмітка SAM 3"
+    project_ids: [90]
+    profile: video_sam3_dense
+
+  # Шаблон для нового OSINT-проєкту (замініть project_ids і класи після створення в LS):
+  osint_shahed_template:
+    description: "OSINT Shahed/Geran/Gerbera (шаблон під shahed-osint-web-clips-2026-12)"
+    project_ids: [999]
+    profile: video_osint_shahed
+    allow_partial: true
+    overrides:
+      qa:
+        allowed_labels: []   # Приклад: ["shahed", "geran_jet", "gerbera"]
+        filename_regex: ""   # Приклад: "^(tg_|yt_|reddit_|x_).*\\.mp4$"
